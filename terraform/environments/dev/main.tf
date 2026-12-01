@@ -16,11 +16,19 @@ module "container_registry" {
 }
 
 locals {
+  # P3: public Cognito values of the user pool you created by hand (docs/p3/student-walkthrough.md).
+  # Empty = login not configured. They are not secrets.
+  cognito_settings = {
+    COGNITO_ISSUER    = var.cognito_issuer
+    COGNITO_CLIENT_ID = var.cognito_client_id
+    COGNITO_DOMAIN    = var.cognito_domain
+  }
+
   # The backend reads the gold files with its managed identity (DefaultAzureCredential).
-  backend_app_settings = {
+  backend_app_settings = merge(local.cognito_settings, {
     STORAGE_ACCOUNT_URL = module.storage.primary_blob_endpoint
     GOLD_CONTAINER      = "gold"
-  }
+  })
 }
 
 # The apps are created only after the first images exist in ACR (see README, "Initial deployment").
@@ -40,7 +48,8 @@ module "app_service" {
   container_registry_login_server = module.container_registry.login_server
   tags                            = local.tags
 
-  backend_app_settings = local.backend_app_settings
+  backend_app_settings  = local.backend_app_settings
+  frontend_app_settings = local.cognito_settings
 }
 
 module "container_apps" {
@@ -57,7 +66,8 @@ module "container_apps" {
   container_registry_login_server = module.container_registry.login_server
   tags                            = local.tags
 
-  backend_app_settings = local.backend_app_settings
+  backend_app_settings  = local.backend_app_settings
+  frontend_app_settings = local.cognito_settings
 }
 
 # P2 data lake: bronze (raw), silver (clean Parquet), gold (JSON for the backend).

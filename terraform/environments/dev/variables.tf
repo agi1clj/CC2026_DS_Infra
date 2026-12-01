@@ -84,3 +84,24 @@ variable "teams_webhook_url" {
   sensitive   = true
   nullable    = false
 }
+
+variable "cognito_client_id" {
+  description = "P3: public app client ID of the Cognito user pool (not a secret). Empty = login not configured."
+  type        = string
+  default     = ""
+  nullable    = false
+}
+
+variable "cognito_domain" {
+  description = "P3: hosted UI base URL of the Cognito user pool, e.g. https://<prefix>.auth.<region>.amazoncognito.com (used for sign-out)."
+  type        = string
+  default     = ""
+  nullable    = false
+}
+
+variable "cognito_issuer" {
+  description = "P3: OIDC issuer URL of the Cognito user pool, e.g. https://cognito-idp.<region>.amazonaws.com/<pool id>."
+  type        = string
+  default     = ""
+  nullable    = false
+}

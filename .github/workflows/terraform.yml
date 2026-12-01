@@ -83,6 +83,10 @@ jobs:
       TF_VAR_create_web_apps: ${{ vars.CREATE_WEB_APPS || 'true' }}
       # P2: Teams webhook URL is a secret. Empty (not set) = notifications are skipped.
       TF_VAR_teams_webhook_url: ${{ secrets.TEAMS_WEBHOOK_URL }}
+      # P3: public values of the Cognito user pool created by hand. Empty = login not configured.
+      TF_VAR_cognito_issuer: ${{ vars.COGNITO_ISSUER }}
+      TF_VAR_cognito_client_id: ${{ vars.COGNITO_CLIENT_ID }}
+      TF_VAR_cognito_domain: ${{ vars.COGNITO_DOMAIN }}
       TF_IN_AUTOMATION: "true"
     steps:
       - uses: actions/checkout@v7
