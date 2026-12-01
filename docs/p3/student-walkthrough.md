@@ -39,7 +39,7 @@ In your Infra repo, on `main`:
 ```bash
 cd CC2026_<LastName>_<FirstName>_Infra
 git checkout main
-gh pr diff 2 --repo agi1clj/CC2026_DS_Infra | git apply
+gh pr diff 7 --repo agi1clj/CC2026_DS_Infra | git apply
 git add -A && git commit -m "feat(p3): pass Cognito settings to the apps" && git push
 ```
 
@@ -191,7 +191,7 @@ In your Apps repo, on `main`:
 
 ```bash
 git checkout main
-gh pr diff 2 --repo agi1clj/CC2026_DS_Applications | git apply
+gh pr diff 4 --repo agi1clj/CC2026_DS_Applications | git apply
 git add -A && git commit -m "feat(p3): add the challenge brief"
 ```
 
